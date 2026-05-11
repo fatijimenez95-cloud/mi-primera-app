@@ -1,0 +1,20 @@
+<div class="contenedor">
+  <h1>Mi Lista de Tareas con Angular 🚀</h1>
+
+  <div class="input-group">
+    <input 
+      [(ngModel)]="nuevaTareaTexto" 
+      placeholder="¿Qué tienes pendiente?" 
+      (keyup.enter)="agregarTarea()">
+    <button class="btn-add" (click)="agregarTarea()">Agregar</button>
+  </div>
+
+  <ul>
+    <li *ngFor="let tarea of tareas" [class.completada]="tarea.completada">
+      <span (click)="toggleTarea(tarea)">
+        {{ tarea.texto }}
+      </span>
+      <button class="btn-del" (click)="eliminarTarea(tarea.id)">Eliminar</button>
+    </li>
+  </ul>
+</div>
